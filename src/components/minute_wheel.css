@@ -1,0 +1,44 @@
+/* the drum: the figures share its font size, so it sets the size of everything in it */
+.minuteWheel {
+  position: relative;
+  /* wide enough for three figures: the mask hides anything outside it */
+  width: 3.2ch;
+  height: 2.1em;
+  font-size: clamp(5rem, 25vw, 10rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  cursor: ns-resize;
+  border-radius: 0.12em;
+  touch-action: none;
+  outline: none;
+  /* the figures turning away fade out top and bottom rather than being cut off */
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+
+.minuteWheel:focus-visible {
+  outline: 2px solid var(--focus);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.wheelItem {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--fg-muted);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.wheelItem.current {
+  color: var(--fg);
+}
+
+.minuteWheel.dragging .wheelItem.current {
+  color: var(--accent);
+}

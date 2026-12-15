@@ -1,0 +1,195 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding:
+    max(0.75rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.appHeader {
+  display: flex;
+  justify-content: space-between;
+}
+
+.themeToggle,
+.headerButton {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  color: var(--fg-muted);
+}
+
+.themeToggle:hover,
+.headerButton:hover:not(:disabled) {
+  color: var(--fg);
+  background: var(--hover-bg);
+}
+
+.headerButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.themeToggle svg,
+.headerButton svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the timer, the start button and the week, down the middle, spread out to use the
+   height there is */
+.appMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(1rem, 3vh, 2rem);
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.appPage {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.startArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.playButton {
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 1.5rem;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 4px 18px var(--shadow);
+  transition: transform 80ms, background-color 120ms;
+}
+
+.playButton:active {
+  transform: scale(0.95);
+}
+
+.playButton.playing {
+  background: var(--accent);
+  color: #fff;
+}
+
+.playButton svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* a line kept for messages, so the page doesn't move when one comes or goes */
+.notice {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.appMain .weekCard {
+  max-width: 26rem;
+}
+
+.backLink {
+  align-self: flex-start;
+  min-height: 40px;
+  margin-bottom: 4px;
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.backLink:hover {
+  color: var(--fg);
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--fg-muted);
+}
+
+.iconButton:hover {
+  background: var(--hover-bg);
+  color: var(--fg);
+}
+
+.segmented {
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--pressed-bg);
+}
+
+.segmented button {
+  flex: 1;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.segmented button.selected {
+  background: var(--card-bg);
+  color: var(--fg);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.hintText {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* a phone on its side: the timer on the left, the button and the week on the right */
+@media (max-height: 560px) and (orientation: landscape) {
+  .appHeader {
+    position: absolute;
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(0.75rem, env(safe-area-inset-right));
+  }
+  .timerScreen .appMain {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 0.75rem 2rem;
+    max-width: 52rem;
+  }
+  .timerView {
+    grid-row: 1 / span 2;
+  }
+  .minuteWheel {
+    font-size: clamp(4rem, 24vh, 7rem);
+  }
+  .historyScreen .appPage {
+    padding-top: 2.5rem;
+  }
+}
